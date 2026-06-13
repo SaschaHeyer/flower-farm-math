@@ -1,0 +1,10 @@
+{
+  "shares": 30,
+  "weeks": 16,
+  "stems": 20,
+  "costPerStem": 0.35,
+  "packaging": 0.60,
+  "laborMinutes": 6,
+  "laborRate": 20,
+  "margin": 50
+}

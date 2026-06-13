@@ -1,0 +1,12 @@
+{
+  "availability": [
+    { "name": "Dahlia", "variety": "Café au Lait", "stems": 120 },
+    { "name": "Zinnia", "variety": "Benary Giant", "stems": 200 },
+    { "name": "Snapdragon", "variety": "Chantilly", "stems": 90 }
+  ],
+  "demand": [
+    { "name": "Dahlia", "variety": "Café au Lait", "stems": 180 },
+    { "name": "Snapdragon", "variety": "Chantilly", "stems": 40 }
+  ],
+  "csa": { "shares": 12, "stemsPerShare": 20 }
+}

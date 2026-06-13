@@ -1,0 +1,11 @@
+{
+  "pieces": [
+    { "type": "bridal-bouquet", "qty": 1 },
+    { "type": "bridesmaid-bouquet", "qty": 4 },
+    { "type": "boutonniere", "qty": 6 },
+    { "type": "corsage", "qty": 2 },
+    { "type": "low-centerpiece", "qty": 10 },
+    { "type": "ceremony-arch", "qty": 1 },
+    { "type": "cake-flowers", "qty": 1 }
+  ]
+}
