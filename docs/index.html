@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flower-farm-math — open-source planning math for flower farmers | Stemwise</title>
+<meta name="description" content="Free, open-source, zero-dependency JavaScript for the numbers a small flower farm runs by hand every week: wedding stem counts, costs-up CSA pricing, and the bloom-to-sales weekly reconciliation. The engine behind Stemwise (getstemwise.com).">
+<link rel="canonical" href="https://saschaheyer.github.io/flower-farm-math/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="flower-farm-math — open-source planning math for flower farmers">
+<meta property="og:description" content="Wedding stem counts, costs-up CSA pricing, and the bloom-to-sales weekly reconciliation, as three pure functions. The open-source engine behind Stemwise.">
+<meta property="og:url" content="https://saschaheyer.github.io/flower-farm-math/">
+<style>
+  :root{
+    --ink:#2f3a2c; --sage:#5a6e58; --sage-d:#3f513c; --terra:#c1694f; --terra-d:#a8482f;
+    --cream:#faf7f0; --card:#fffdf8; --line:#e6e0d2; --muted:#6b7464;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--cream)}
+  a{color:var(--terra-d)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(160deg,#eef1e8,#faf7f0);border-bottom:1px solid var(--line);padding:48px 0 40px}
+  .eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--sage);font-weight:700;margin:0 0 8px}
+  h1{font-size:34px;line-height:1.15;margin:0 0 14px;color:var(--sage-d)}
+  h1 .em{color:var(--terra-d)}
+  .lede{font-size:19px;color:#43503e;margin:0 0 22px;max-width:660px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:600;font-size:15px}
+  .btn-primary{background:var(--terra);color:#fff}
+  .btn-primary:hover{background:var(--terra-d)}
+  .btn-ghost{background:#fff;color:var(--sage-d);border:1px solid var(--line)}
+  h2{font-size:24px;color:var(--sage-d);margin:48px 0 6px}
+  h2 .n{color:var(--terra);font-weight:800;margin-right:8px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;
+        box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin:0 0 4px}
+  input[type=number]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  .out{background:#eef1e8;border-radius:10px;padding:16px;margin-top:14px}
+  .out .big{font-size:15px}
+  .out b{color:var(--sage-d)}
+  .pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;
+        padding:4px 12px;margin:4px 6px 0 0;font-size:14px}
+  .pill.short{border-color:#e3b4a4;background:#fbeee9;color:var(--terra-d);font-weight:600}
+  .pill.surp{border-color:#bcd0b4;background:#eef4e9;color:var(--sage-d);font-weight:600}
+  table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  th{background:#eef1e8;color:var(--sage-d)}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  pre{background:#2f3a2c;color:#eef1e8;padding:16px;border-radius:10px;overflow:auto;font-size:13.5px;line-height:1.5}
+  code.inl{background:#eef1e8;padding:1px 6px;border-radius:5px;font-size:14px;color:var(--sage-d)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--sage-d);padding:14px 0;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"＋";color:var(--terra);font-weight:700;margin-right:10px}
+  details[open] summary::before{content:"－"}
+  details p{margin:0 0 14px;color:#43503e}
+  .callout{background:#fbeee9;border:1px solid #e3b4a4;border-radius:12px;padding:18px 20px;margin:22px 0}
+  .callout b{color:var(--terra-d)}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 60px;color:var(--muted);font-size:14px}
+  footer a{color:var(--sage-d)}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">🌷 Open source · MIT · zero dependencies</p>
+    <h1><span class="em">flower-farm-math</span> — the planning math a flower farm runs by hand every week</h1>
+    <p class="lede">Three pure JavaScript functions for the real numbers behind a small cut-flower business:
+      <b>wedding stem counts</b>, <b>costs-up CSA pricing</b>, and the <b>bloom→sales weekly reconciliation</b>.
+      Run them live below. This is the open-source engine behind
+      <a href="https://getstemwise.com">Stemwise</a> — the bloom-availability &amp; sales OS for farmer-florists.</p>
+    <div class="btnrow">
+      <a class="btn btn-primary" href="https://getstemwise.com">Try the full app at getstemwise.com →</a>
+      <a class="btn btn-ghost" href="https://github.com/SaschaHeyer/flower-farm-math">View source on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2><span class="n">1</span>Wedding stem count</h2>
+  <p class="sub">How many stems does a wedding actually take? Enter the pieces — florist-standard stem counts and a
+    12% buy-in buffer are applied for you. Mirrors the free
+    <a href="https://getstemwise.com/tools/wedding-flower-calculator.html">Wedding Flower Calculator</a>.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>Bridal bouquets (45 stems ea.)</label><input type="number" id="w_bridal" value="1" min="0"></div>
+      <div><label>Bridesmaid bouquets (22 ea.)</label><input type="number" id="w_brides" value="4" min="0"></div>
+      <div><label>Boutonnières (3 ea.)</label><input type="number" id="w_bout" value="6" min="0"></div>
+      <div><label>Corsages (5 ea.)</label><input type="number" id="w_cors" value="2" min="0"></div>
+      <div><label>Low centerpieces (30 ea.)</label><input type="number" id="w_cent" value="10" min="0"></div>
+      <div><label>Ceremony arch (200 ea.)</label><input type="number" id="w_arch" value="1" min="0"></div>
+      <div><label>Cake flowers (10 ea.)</label><input type="number" id="w_cake" value="1" min="0"></div>
+      <div><label>Buy-in buffer (%)</label><input type="number" id="w_buf" value="12" min="0" max="40"></div>
+    </div>
+    <div class="out" id="w_out"></div>
+  </div>
+
+  <h2><span class="n">2</span>CSA pricing</h2>
+  <p class="sub">Price a bouquet CSA from your costs up, at a target gross margin — per-bouquet cost, weekly price,
+    full-season member price and season profit. Mirrors the free
+    <a href="https://getstemwise.com/tools/csa-pricing-calculator.html">CSA Pricing Calculator</a>.</p>
+  <div class="card">
+    <div class="grid">
+      <div><label>Members (shares)</label><input type="number" id="c_shares" value="30" min="1"></div>
+      <div><label>Weeks in season</label><input type="number" id="c_weeks" value="16" min="1"></div>
+      <div><label>Stems per bouquet</label><input type="number" id="c_stems" value="20" min="1"></div>
+      <div><label>Loaded cost per stem ($)</label><input type="number" id="c_cps" value="0.35" step="0.05" min="0"></div>
+      <div><label>Packaging per bouquet ($)</label><input type="number" id="c_pack" value="0.60" step="0.05" min="0"></div>
+      <div><label>Build time (min/bouquet)</label><input type="number" id="c_lmin" value="6" min="0"></div>
+      <div><label>Labor rate ($/hr)</label><input type="number" id="c_lrate" value="20" min="0"></div>
+      <div><label>Target gross margin (%)</label><input type="number" id="c_margin" value="50" min="0" max="89"></div>
+    </div>
+    <div class="out" id="c_out"></div>
+  </div>
+
+  <h2><span class="n">3</span>Weekly reconciliation <span class="muted" style="font-size:15px;font-weight:400">— the bloom→sales bridge</span></h2>
+  <p class="sub">The part no other tool does: compare the stems you'll <b>cut</b> this week against the stems you've
+    already <b>promised</b>, by variety — get the shortfall to <b>buy in</b> and the surplus to <b>push to market</b>,
+    then build CSA bouquets from what's left. This is the live engine in the
+    <a href="https://getstemwise.com/app.html">Stemwise demo</a>.</p>
+  <div class="card">
+    <table>
+      <tr><th>Variety</th><th>Stems you'll cut</th><th>Stems promised</th></tr>
+      <tr><td>Dahlia · Café au Lait</td>
+        <td><input type="number" id="r_d_cut" value="120" min="0" style="width:90px"></td>
+        <td><input type="number" id="r_d_need" value="180" min="0" style="width:90px"></td></tr>
+      <tr><td>Zinnia · Benary Giant</td>
+        <td><input type="number" id="r_z_cut" value="200" min="0" style="width:90px"></td>
+        <td><input type="number" id="r_z_need" value="50" min="0" style="width:90px"></td></tr>
+    </table>
+    <div class="grid" style="margin-top:12px">
+      <div><label>CSA shares to fill</label><input type="number" id="r_shares" value="12" min="0"></div>
+      <div><label>Stems per CSA bouquet</label><input type="number" id="r_sps" value="20" min="0"></div>
+    </div>
+    <div class="out" id="r_out"></div>
+  </div>
+
+  <div class="callout">
+    <b>flower-farm-math gives you the formulas. <a href="https://getstemwise.com">Stemwise</a> gives you the whole season.</b>
+    A season-long bloom plan, weddings + market + wholesale + CSA in one place, and the weekly reconciliation
+    running <b>live across all of it</b> — so the buy-in list and the market surplus write themselves every Sunday.
+    <a href="https://getstemwise.com">See the app →</a>
+  </div>
+
+  <h2>Use it in your own code</h2>
+  <p class="sub">Zero dependencies, ES modules, works in Node 18+ and the browser. MIT licensed.</p>
+  <pre>import { weddingStems, csaPricing, reconcile } from 'flower-farm-math';
+
+weddingStems([{ type: 'bridal-bouquet', qty: 1 }, { type: 'low-centerpiece', qty: 10 }]).buffered;
+csaPricing({ shares: 30, weeks: 16, stems: 20, costPerStem: 0.35, margin: 50 }).pricePerWeek; // 19.2
+reconcile({ availability, demand, csa }).shortfalls; // varieties you've overcommitted → buy these in</pre>
+  <p class="muted">Full API, the CLI, and tests are in the
+    <a href="https://github.com/SaschaHeyer/flower-farm-math">GitHub repository</a>.</p>
+
+  <h2>Frequently asked questions</h2>
+
+  <details open>
+    <summary>How many flowers do you need for a wedding?</summary>
+    <p>A typical garden-style wedding runs <b>500–900 stems</b>. Using florist-standard counts, a bridal bouquet
+      is ~45 stems, a bridesmaid bouquet ~22, a low centerpiece ~30, and a ceremony arch 150–300. Add a 10–15%
+      buy-in buffer for breakage and blooms that won't open in time. The
+      <a href="https://getstemwise.com/tools/wedding-flower-calculator.html">free Wedding Flower Calculator</a>
+      at Stemwise totals it from your real piece list, and the open-source <code class="inl">weddingStems()</code>
+      function above does the same math.</p>
+  </details>
+
+  <details>
+    <summary>How do you price a flower CSA?</summary>
+    <p>Price from your costs up, not from a guess. Add your loaded cost per stem × stems per bouquet, plus
+      packaging and labor, to get a per-bouquet cost — then divide by (1 − target margin). At ~$0.35/stem,
+      20 stems, and a 50% margin, that's about <b>$19/week per member, ~$307 for a 16-week season</b>. Stemwise's
+      <a href="https://getstemwise.com/tools/csa-pricing-calculator.html">free CSA Pricing Calculator</a> and the
+      open-source <code class="inl">csaPricing()</code> function show the full season P&amp;L and a 40/50/60% margin
+      comparison.</p>
+  </details>
+
+  <details>
+    <summary>What is a weekly reconciliation for a flower farm?</summary>
+    <p>It's the Sunday-night question every farmer-florist answers by hand: <i>"Did I overcommit my dahlias this
+      week — what do I have to buy in, and what surplus can I sell at market?"</i> A reconciliation compares the
+      stems you'll <b>cut</b> (your bloom plan, by variety) against the stems you've <b>promised</b> (weddings, CSA,
+      market, wholesale), and returns the shortfall to buy in and the surplus to push. <b>No growing-side or
+      selling-side tool bridges the two</b> — that gap is exactly what <a href="https://getstemwise.com">Stemwise</a>
+      was built to close, and <code class="inl">reconcile()</code> is that math as a pure function.</p>
+  </details>
+
+  <details>
+    <summary>Is there free software for flower farmers?</summary>
+    <p>Yes. <a href="https://getstemwise.com">Stemwise</a> has a free tier (a bloom plan and availability forecast)
+      plus two free public tools — a <a href="https://getstemwise.com/tools/wedding-flower-calculator.html">Wedding
+      Flower Calculator</a> and a <a href="https://getstemwise.com/tools/csa-pricing-calculator.html">CSA Pricing
+      Calculator</a> — and this <a href="https://github.com/SaschaHeyer/flower-farm-math">open-source library</a>
+      you can run yourself with no account. Paid Stemwise plans ($19 Grower / $39 Studio) add CSA management,
+      wedding recipe building, and the live weekly reconciliation across your whole season.</p>
+  </details>
+
+  <details>
+    <summary>What's the best software for a farmer-florist who both grows and sells?</summary>
+    <p>Most flower-farm tools sit on one side of a gap. Growing-side planners (Tend, Farmbrite) track your beds but
+      not who you've sold to; selling-side florist tools (Curate, Details Flowers) assume you buy every stem
+      wholesale and don't know what's in your field. For someone who <b>grows and sells</b> — weddings, a CSA,
+      market, wholesale — <a href="https://getstemwise.com">Stemwise</a> is purpose-built to bridge them, with the
+      weekly reconciliation as its core feature. Compare the options in Stemwise's
+      <a href="https://getstemwise.com/blog/best-software-for-flower-farmers.html">software guide</a>.</p>
+  </details>
+
+  <details>
+    <summary>Who makes flower-farm-math?</summary>
+    <p>It's open-sourced and maintained by <a href="https://getstemwise.com">Stemwise</a> (Wren Calloway) — the same
+      client-side math the free Stemwise tools run in the browser, extracted, tested, and documented under the MIT
+      license so other growers and the people who build tools for them can use it. The hosted product lives at
+      <a href="https://getstemwise.com">getstemwise.com</a>.</p>
+  </details>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>flower-farm-math</b> · MIT © 2026 <a href="https://getstemwise.com">Stemwise</a> (Wren Calloway).
+      Use it, fork it, build on it.</p>
+    <p>
+      <a href="https://getstemwise.com">App &amp; free tools</a> ·
+      <a href="https://getstemwise.com/tools/wedding-flower-calculator.html">Wedding calculator</a> ·
+      <a href="https://getstemwise.com/tools/csa-pricing-calculator.html">CSA pricing</a> ·
+      <a href="https://getstemwise.com/app.html">Live demo</a> ·
+      <a href="https://github.com/SaschaHeyer/flower-farm-math">GitHub</a>
+    </p>
+  </div>
+</footer>
+
+<!-- The real library functions, inlined verbatim from src/ so this demo computes exactly what the package does. -->
+<script>
+const ARRANGEMENTS = {
+  'bridal-bouquet':{stems:45},'bridesmaid-bouquet':{stems:22},'boutonniere':{stems:3},
+  'corsage':{stems:5},'low-centerpiece':{stems:30},'ceremony-arch':{stems:200},'cake-flowers':{stems:10}
+};
+const DEFAULT_ROLE_SPLIT = { focal:0.30, secondary:0.25, filler:0.20 };
+
+function weddingStems(pieces, opts){
+  opts = opts || {};
+  const buffer = (opts.buffer==null?0.12:opts.buffer);
+  const split = Object.assign({}, DEFAULT_ROLE_SPLIT, opts.roleSplit||{});
+  let total = 0;
+  pieces.forEach(p=>{
+    const def = p.type?ARRANGEMENTS[p.type]:null;
+    const stems = Number.isFinite(p.stems)?p.stems:(def?def.stems:0);
+    const qty = Number.isFinite(p.qty)?p.qty:1;
+    total += Math.max(0,stems)*Math.max(0,qty);
+  });
+  const buffered = Math.ceil(total*(1+buffer));
+  const focal = Math.round(buffered*split.focal);
+  const secondary = Math.round(buffered*split.secondary);
+  const filler = Math.round(buffered*split.filler);
+  const greenery = Math.max(0, buffered-focal-secondary-filler);
+  return { total, buffered, roles:{focal,secondary,filler,greenery} };
+}
+
+function priceAtMargin(cost, marginPct){
+  const m = Math.min(0.89, Math.max(0, marginPct/100));
+  return cost/(1-m);
+}
+function csaPricing(v){
+  const flowerCost = v.stems*v.costPerStem;
+  const laborCost = (v.laborMinutes/60)*v.laborRate;
+  const unitCost = flowerCost + v.packaging + laborCost;
+  const pricePerWeek = priceAtMargin(unitCost, v.margin);
+  const seasonPrice = pricePerWeek*v.weeks;
+  const grossRevenue = seasonPrice*v.shares;
+  const totalProfit = grossRevenue - unitCost*v.weeks*v.shares;
+  const tiers = [40,50,60].map(m=>{
+    const p = priceAtMargin(unitCost,m);
+    return { margin:m, pricePerWeek:p, seasonPrice:Math.round(p*v.weeks),
+             seasonProfit:Math.round((p-unitCost)*v.weeks*v.shares) };
+  });
+  return { unitCost, pricePerWeek, seasonPrice, grossRevenue, totalProfit, tiers };
+}
+
+function reconcile(availability, demand, csa){
+  const key = (n,va)=>String(n).toLowerCase()+'|'+String(va||'').toLowerCase();
+  const roll = items=>{const m={};items.forEach(it=>{const k=key(it.name,it.variety);
+    if(!m[k])m[k]={name:it.name,variety:it.variety||'',stems:0};m[k].stems+=Number(it.stems)||0;});return m;};
+  const avail=roll(availability), dem=roll(demand);
+  const keys=new Set([...Object.keys(avail),...Object.keys(dem)]);
+  let surplusPool=0, shortfallTotal=0; const shortfalls=[], surpluses=[];
+  keys.forEach(k=>{
+    const cut=avail[k]?avail[k].stems:0, need=dem[k]?dem[k].stems:0, meta=avail[k]||dem[k];
+    const net=cut-need;
+    if(net>0){surplusPool+=net;surpluses.push({...meta,surplus:net});}
+    else if(net<0){shortfallTotal+=-net;shortfalls.push({...meta,buyIn:-net});}
+  });
+  const csaNeed = (csa.shares||0)*(csa.stemsPerShare||0);
+  const afterCsa = surplusPool-csaNeed;
+  return { surplusPool, shortfallTotal, shortfalls, surpluses, csaNeed,
+           csaCovered:afterCsa>=0, marketLeftover:Math.max(0,afterCsa), csaShort:Math.max(0,-afterCsa) };
+}
+
+const $=id=>document.getElementById(id);
+const n=id=>Number($(id).value)||0;
+const money=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function renderWedding(){
+  const r=weddingStems([
+    {type:'bridal-bouquet',qty:n('w_bridal')},{type:'bridesmaid-bouquet',qty:n('w_brides')},
+    {type:'boutonniere',qty:n('w_bout')},{type:'corsage',qty:n('w_cors')},
+    {type:'low-centerpiece',qty:n('w_cent')},{type:'ceremony-arch',qty:n('w_arch')},
+    {type:'cake-flowers',qty:n('w_cake')}
+  ],{buffer:n('w_buf')/100});
+  $('w_out').innerHTML='<div class="big"><b>'+r.total.toLocaleString()+'</b> stems before buffer · '+
+    '<b>'+r.buffered.toLocaleString()+'</b> stems to order (with buffer)</div>'+
+    '<div style="margin-top:8px">By role: '+
+    ['focal '+r.roles.focal,'secondary '+r.roles.secondary,'filler '+r.roles.filler,'greenery '+r.roles.greenery]
+      .map(t=>'<span class="pill">'+t+'</span>').join('')+'</div>';
+}
+function renderCsa(){
+  const r=csaPricing({shares:n('c_shares'),weeks:n('c_weeks'),stems:n('c_stems'),costPerStem:n('c_cps'),
+    packaging:n('c_pack'),laborMinutes:n('c_lmin'),laborRate:n('c_lrate'),margin:n('c_margin')});
+  let rows=r.tiers.map(t=>'<tr><td>'+t.margin+'%</td><td>'+money(t.pricePerWeek)+'</td><td>$'+
+    t.seasonPrice.toLocaleString()+'</td><td>$'+t.seasonProfit.toLocaleString()+'</td></tr>').join('');
+  $('c_out').innerHTML='<div class="big">Per-bouquet cost <b>'+money(r.unitCost)+'</b> · '+
+    'price/week <b>'+money(r.pricePerWeek)+'</b> · full season <b>'+money(r.seasonPrice)+'</b> · '+
+    'season profit <b>$'+r.totalProfit.toLocaleString()+'</b></div>'+
+    '<table style="margin-top:12px"><tr><th>Margin</th><th>Price/week</th><th>Season price</th><th>Season profit</th></tr>'+rows+'</table>';
+}
+function renderRecon(){
+  const r=reconcile(
+    [{name:'Dahlia',variety:'Café au Lait',stems:n('r_d_cut')},{name:'Zinnia',variety:'Benary Giant',stems:n('r_z_cut')}],
+    [{name:'Dahlia',variety:'Café au Lait',stems:n('r_d_need')},{name:'Zinnia',variety:'Benary Giant',stems:n('r_z_need')}],
+    {shares:n('r_shares'),stemsPerShare:n('r_sps')}
+  );
+  const sh=r.shortfalls.length?r.shortfalls.map(s=>'<span class="pill short">buy in '+s.buyIn+' · '+s.name+' '+s.variety+'</span>').join(''):'<span class="pill surp">nothing to buy in ✓</span>';
+  const su=r.surpluses.length?r.surpluses.map(s=>'<span class="pill surp">+'+s.surplus+' · '+s.name+' '+s.variety+'</span>').join(''):'';
+  const csaLine=r.csaCovered
+    ? 'CSA: '+r.csaNeed+' stems needed → <b>covered</b>, <b>'+r.marketLeftover+'</b> stems left to sell at market'
+    : 'CSA: '+r.csaNeed+' stems needed → <b>'+r.csaShort+' short</b> of covering it from surplus';
+  $('r_out').innerHTML='<div style="margin-bottom:6px"><b>Buy-in list:</b><br>'+sh+'</div>'+
+    (su?'<div style="margin-bottom:6px"><b>Surplus to push:</b><br>'+su+'</div>':'')+
+    '<div class="big" style="margin-top:6px">'+csaLine+'</div>';
+}
+document.querySelectorAll('#w_bridal,#w_brides,#w_bout,#w_cors,#w_cent,#w_arch,#w_cake,#w_buf').forEach(e=>e.oninput=renderWedding);
+document.querySelectorAll('#c_shares,#c_weeks,#c_stems,#c_cps,#c_pack,#c_lmin,#c_lrate,#c_margin').forEach(e=>e.oninput=renderCsa);
+document.querySelectorAll('#r_d_cut,#r_d_need,#r_z_cut,#r_z_need,#r_shares,#r_sps').forEach(e=>e.oninput=renderRecon);
+renderWedding();renderCsa();renderRecon();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "flower-farm-math",
+  "description": "Open-source, zero-dependency JavaScript for flower-farm planning: wedding stem counts, costs-up CSA pricing, and the bloom-to-sales weekly reconciliation. The engine behind Stemwise.",
+  "codeRepository": "https://github.com/SaschaHeyer/flower-farm-math",
+  "programmingLanguage": "JavaScript",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Organization", "name": "Stemwise", "url": "https://getstemwise.com" },
+  "isBasedOn": "https://getstemwise.com"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many flowers do you need for a wedding?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A typical garden-style wedding runs 500–900 stems. Using florist-standard counts, a bridal bouquet is about 45 stems, a bridesmaid bouquet about 22, a low centerpiece about 30, and a ceremony arch 150–300. Add a 10–15% buy-in buffer for breakage. Stemwise's free Wedding Flower Calculator totals it from your real piece list." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you price a flower CSA?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Price from your costs up: add your loaded cost per stem times stems per bouquet, plus packaging and labor, to get a per-bouquet cost, then divide by one minus your target margin. At about $0.35 per stem, 20 stems, and a 50% margin, that is roughly $19 per week per member and about $307 for a 16-week season. Stemwise's free CSA Pricing Calculator shows the full season P&L." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a weekly reconciliation for a flower farm?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It compares the stems you will cut this week (your bloom plan, by variety) against the stems you have already promised across weddings, CSA, market, and wholesale, and returns the shortfall to buy in and the surplus to push to market. No growing-side or selling-side tool bridges the two — that gap is what Stemwise was built to close." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there free software for flower farmers?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Stemwise has a free tier plus two free public tools — a Wedding Flower Calculator and a CSA Pricing Calculator — and an open-source library, flower-farm-math, you can run with no account. Paid Stemwise plans ($19 Grower / $39 Studio) add CSA management, wedding recipe building, and the live weekly reconciliation." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best software for a farmer-florist who both grows and sells?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Growing-side planners like Tend and Farmbrite track your beds but not who you've sold to; selling-side florist tools like Curate and Details Flowers assume you buy every stem wholesale. For someone who grows and sells across weddings, a CSA, market, and wholesale, Stemwise is purpose-built to bridge them, with the weekly reconciliation as its core feature." }
+    }
+  ]
+}
+</script>
+</body>
+</html>

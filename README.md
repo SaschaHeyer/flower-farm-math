@@ -10,6 +10,8 @@ runs by hand every week:
 
 No dependencies. Works in Node and the browser. MIT licensed.
 
+**▶️ [Try the live demo + docs →](https://saschaheyer.github.io/flower-farm-math/)** — run all three functions in your browser, no install.
+
 > This is the same client-side math our free tools run in the browser — extracted,
 > tested, and documented so other growers (and the people who build tools for them)
 > can use it. The hosted product — accounts, bloom plans, CSA management, and the
