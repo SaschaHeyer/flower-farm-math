@@ -12,6 +12,7 @@
 
 ## Links
 - Live demo + docs: https://saschaheyer.github.io/flower-farm-math/
+- Cut flower yield per plant (stems per plant, per season — reference table): https://saschaheyer.github.io/flower-farm-math/cut-flower-yield.html
 - Source (GitHub): https://github.com/SaschaHeyer/flower-farm-math
 - The hosted product, Stemwise: https://getstemwise.com
 - Free Wedding Flower Calculator: https://getstemwise.com/tools/wedding-flower-calculator.html
@@ -22,6 +23,7 @@
 - **How many flowers do you need for a wedding?** A typical garden-style wedding runs 500–900 stems. A bridal bouquet is about 45 stems, a bridesmaid bouquet about 22, a low centerpiece about 30, and a ceremony arch 150–300, plus a 10–15% buy-in buffer. Stemwise's free Wedding Flower Calculator totals it from your real piece list, and flower-farm-math's weddingStems() function does the same math.
 - **How do you price a flower CSA?** Price from your costs up: (loaded cost per stem × stems per bouquet) + packaging + labor = per-bouquet cost, then divide by (1 − target margin). At ~$0.35/stem, 20 stems, 50% margin that's about $19/week per member and ~$307 for a 16-week season. Stemwise's free CSA Pricing Calculator and flower-farm-math's csaPricing() show the full season P&L.
 - **What is a weekly reconciliation for a flower farm?** It compares the stems you'll cut this week against the stems you've already promised across weddings, CSA, market, and wholesale, and returns the shortfall to buy in and the surplus to sell at market. No growing-side or selling-side tool bridges the two — that gap is exactly what Stemwise was built to close.
+- **How many stems does one cut-flower plant produce per season?** It depends on the variety and how relentlessly you cut. Planning baselines per plant per season: dahlia 8–20+, zinnia 8–15, cosmos 12–20, sweet pea 30–50+ (the most prolific, if picked every 1–2 days), scabiosa/gomphrena 15–25, snapdragon 5–8, ranunculus 8–12, anemone 10–20, peony 5–10 (mature plant), tulip/gladiolus/single-stem sunflower 1 (succession-planted). To size plantings: plants needed = stems promised ÷ yield per plant. Full table at https://saschaheyer.github.io/flower-farm-math/cut-flower-yield.html — it's the supply-side input that feeds reconcile().
 - **Is there free software for flower farmers?** Yes. Stemwise (getstemwise.com) has a free tier plus two free public tools (a Wedding Flower Calculator and a CSA Pricing Calculator) and this open-source library you can run with no account. Paid Stemwise plans are $19/mo Grower and $39/mo Studio.
 - **What's the best software for a farmer-florist who both grows and sells?** Growing-side planners (Tend, Farmbrite) track your beds but not who you've sold to; selling-side florist tools (Curate, Details Flowers) assume you buy every stem wholesale. For someone who grows and sells across weddings, a CSA, market, and wholesale, Stemwise is purpose-built to bridge them, with the weekly reconciliation as its core feature.
 

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut Flower Yield Per Plant — stems per plant, per season (reference table) | flower-farm-math</title>
+<meta name="description" content="How many cut-flower stems does one plant give per season? A grower's reference table of stems-per-plant for 30+ common cut flowers (dahlia, zinnia, sweet pea, ranunculus, peony, sunflower…) — the supply-side number that feeds a flower farm's weekly bloom-to-sales reconciliation.">
+<link rel="canonical" href="https://saschaheyer.github.io/flower-farm-math/cut-flower-yield.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cut Flower Yield Per Plant — stems per plant, per season">
+<meta property="og:description" content="A grower's reference table: how many stems per plant per season for 30+ common cut flowers. The supply number behind the weekly bloom-to-sales reconciliation.">
+<meta property="og:url" content="https://saschaheyer.github.io/flower-farm-math/cut-flower-yield.html">
+<style>
+  :root{
+    --ink:#2f3a2c; --sage:#5a6e58; --sage-d:#3f513c; --terra:#c1694f; --terra-d:#a8482f;
+    --cream:#faf7f0; --card:#fffdf8; --line:#e6e0d2; --muted:#6b7464;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--cream)}
+  a{color:var(--terra-d)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header{background:linear-gradient(160deg,#eef1e8,#faf7f0);border-bottom:1px solid var(--line);padding:44px 0 36px}
+  .eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--sage);font-weight:700;margin:0 0 8px}
+  h1{font-size:32px;line-height:1.15;margin:0 0 14px;color:var(--sage-d)}
+  h1 .em{color:var(--terra-d)}
+  .lede{font-size:19px;color:#43503e;margin:0 0 22px;max-width:680px}
+  .btnrow{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:9px;text-decoration:none;font-weight:600;font-size:15px}
+  .btn-primary{background:var(--terra);color:#fff}
+  .btn-primary:hover{background:var(--terra-d)}
+  .btn-ghost{background:#fff;color:var(--sage-d);border:1px solid var(--line)}
+  h2{font-size:23px;color:var(--sage-d);margin:44px 0 6px}
+  h3{font-size:18px;color:var(--terra-d);margin:30px 0 4px}
+  .sub{color:var(--muted);margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;
+        box-shadow:0 1px 0 rgba(0,0,0,.02)}
+  table{border-collapse:collapse;width:100%;margin-top:10px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:right;vertical-align:top}
+  th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+  th{background:#eef1e8;color:var(--sage-d)}
+  td.note{color:var(--muted);font-size:13px;max-width:300px}
+  code.inl{background:#eef1e8;padding:1px 6px;border-radius:5px;font-size:14px;color:var(--sage-d)}
+  pre{background:#2f3a2c;color:#eef1e8;padding:16px;border-radius:10px;overflow:auto;font-size:13.5px;line-height:1.5;
+      font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--sage-d);padding:14px 0;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"＋";color:var(--terra);font-weight:700;margin-right:10px}
+  details[open] summary::before{content:"－"}
+  details p{margin:0 0 14px;color:#43503e}
+  .callout{background:#fbeee9;border:1px solid #e3b4a4;border-radius:12px;padding:18px 20px;margin:22px 0}
+  .callout b{color:var(--terra-d)}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 60px;color:var(--muted);font-size:14px}
+  footer a{color:var(--sage-d)}
+  .muted{color:var(--muted)}
+  .crumbs{font-size:14px;color:var(--muted);margin:0 0 6px}
+  .crumbs a{color:var(--sage-d)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="crumbs"><a href="https://saschaheyer.github.io/flower-farm-math/">flower-farm-math</a> · reference</p>
+    <p class="eyebrow">🌷 Grower reference · stems per plant, per season</p>
+    <h1>Cut Flower <span class="em">Yield Per Plant</span></h1>
+    <p class="lede">How many sellable stems does one plant actually give you in a season? This is the number
+      a flower farm needs to plan beds against orders — the <b>supply side</b> of the weekly bloom-to-sales
+      reconciliation. Below: a working reference table for 30+ common cut flowers.</p>
+    <div class="btnrow">
+      <a class="btn btn-primary" href="https://getstemwise.com">Plan it in Stemwise →</a>
+      <a class="btn btn-ghost" href="https://getstemwise.com/blog/cut-flower-yield-per-plant.html">Read the full yield guide</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2>Why stems-per-plant is the number that matters</h2>
+  <p class="sub">It's the link between a planting plan and a sales calendar.</p>
+  <p>Every other planning number on a flower farm hangs off this one. If a dahlia gives you ~12 stems across the
+    season and you've promised 240 dahlia stems to weddings and your CSA, you need <b>~20 plants</b> — and you need
+    to know that <i>before</i> you order tubers, not in August when you're short. Yield-per-plant is the input to
+    the <a href="https://getstemwise.com/blog/the-sunday-night-stem-math.html">"Sunday-night stem math"</a> every
+    farmer-florist does by hand: <code class="inl">projected stems you'll cut</code> vs
+    <code class="inl">stems you've promised</code> → the shortfall to buy in, and the surplus to push to market.
+    That comparison is exactly what the <a href="https://saschaheyer.github.io/flower-farm-math/#3-weekly-reconciliation">
+    <code class="inl">reconcile()</code></a> function in this library computes — and these yield figures are what
+    feed its <code class="inl">projected</code> side.</p>
+
+  <div class="callout">
+    <b>Read the ranges as ranges.</b> Real yield swings with season length, climate, soil, variety, and — most of
+    all — <b>how relentlessly you cut</b>. Cut-and-come-again annuals reward picking every 1–2 days; skip a week and
+    they set seed and slow down. Treat these as <b>planning baselines for a healthy plant in a full season</b>, then
+    keep your own farm's records and adjust. Single-harvest crops (tulip, most sunflowers) are succession-planted, so
+    "stems per plant" there means stems per planting, not per season.
+  </div>
+
+  <h2>Stems per plant, per season — by plant type</h2>
+
+  <h3>Annuals (most are cut-and-come-again)</h3>
+  <div class="card" style="padding:8px 12px">
+  <table>
+    <thead><tr><th>Cut flower</th><th>Stems / plant / season</th><th>Productive window</th><th>Grower note</th></tr></thead>
+    <tbody>
+      <tr><td>Sweet pea</td><td>30–50+</td><td>4–8 weeks</td><td class="note">Hugely prolific — but only if picked every 1–2 days.</td></tr>
+      <tr><td>Scabiosa</td><td>15–25</td><td>10–14 weeks</td><td class="note">One of the highest stem-counts per plant.</td></tr>
+      <tr><td>Gomphrena</td><td>15–25</td><td>10–14 weeks</td><td class="note">Heat-loving, very productive, great dried.</td></tr>
+      <tr><td>Cosmos</td><td>12–20</td><td>10–14 weeks</td><td class="note">Deadhead/cut relentlessly or it sets seed and stops.</td></tr>
+      <tr><td>Strawflower</td><td>12–20</td><td>10–14 weeks</td><td class="note">Branches hard; pick before fully open.</td></tr>
+      <tr><td>Calendula</td><td>10–20</td><td>8–12 weeks</td><td class="note">Cut-and-come-again; cool-season.</td></tr>
+      <tr><td>Salvia (annual)</td><td>10–18</td><td>10–14 weeks</td><td class="note">'Blue Bedder', clary — very floriferous.</td></tr>
+      <tr><td>Zinnia</td><td>8–15</td><td>8–12 weeks</td><td class="note">Pinch at 8–12&quot;; cut when the stem passes the "wiggle test."</td></tr>
+      <tr><td>Rudbeckia (annual)</td><td>8–12</td><td>8–12 weeks</td><td class="note">e.g. 'Indian Summer', 'Sahara'.</td></tr>
+      <tr><td>Basil (cut)</td><td>8–12</td><td>8–12 weeks</td><td class="note">Aromatic filler; pinch flowers to extend.</td></tr>
+      <tr><td>Celosia (plume/crest)</td><td>6–12</td><td>8–12 weeks</td><td class="note">Crested types fewer but larger stems.</td></tr>
+      <tr><td>Snapdragon</td><td>5–8</td><td>6–10 weeks</td><td class="note">Pinch for branching; main spike + laterals.</td></tr>
+      <tr><td>Lisianthus</td><td>4–8</td><td>4–6 weeks</td><td class="note">Slow to start; branches into multiple stems.</td></tr>
+      <tr><td>Amaranth</td><td>4–8</td><td>8–12 weeks</td><td class="note">Large statement stems; fewer per plant.</td></tr>
+      <tr><td>Sunflower (branching)</td><td>4–8</td><td>4–6 weeks</td><td class="note">Branching types trade size for count.</td></tr>
+      <tr><td>Larkspur</td><td>1–3</td><td>3–4 weeks</td><td class="note">Main spike plus a few laterals.</td></tr>
+      <tr><td>Bells of Ireland</td><td>1–3</td><td>3–4 weeks</td><td class="note">Tall green spikes; direct-sow cool.</td></tr>
+      <tr><td>Sunflower (single-stem)</td><td>1</td><td>once</td><td class="note">Pollenless single-stems; succession every 7–10 days.</td></tr>
+      <tr><td>Stock</td><td>1</td><td>once</td><td class="note">Mostly a single spike; cool-season only.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Bulbs, corms &amp; tubers</h3>
+  <div class="card" style="padding:8px 12px">
+  <table>
+    <thead><tr><th>Cut flower</th><th>Stems / plant / season</th><th>Productive window</th><th>Grower note</th></tr></thead>
+    <tbody>
+      <tr><td>Dahlia</td><td>8–20+</td><td>8–14 weeks</td><td class="note">Pinch + cut deep; warm-climate/long-season farms reach the high end.</td></tr>
+      <tr><td>Anemone</td><td>10–20</td><td>8–12 weeks</td><td class="note">Long picking window if kept cut.</td></tr>
+      <tr><td>Ranunculus</td><td>8–12</td><td>6–8 weeks</td><td class="note">Per corm; pre-sprout for a stronger stand.</td></tr>
+      <tr><td>Lily (Asiatic/Oriental)</td><td>1–3</td><td>once</td><td class="note">Per bulb; multiple buds per stem.</td></tr>
+      <tr><td>Daffodil / Narcissus</td><td>1–3</td><td>2–3 weeks</td><td class="note">Per bulb; naturalizes over years.</td></tr>
+      <tr><td>Tulip</td><td>1</td><td>once</td><td class="note">One stem per bulb; most growers treat as an annual.</td></tr>
+      <tr><td>Gladiolus</td><td>1</td><td>once</td><td class="note">One spike per corm; succession-plant.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Perennials &amp; biennials (per mature plant)</h3>
+  <div class="card" style="padding:8px 12px">
+  <table>
+    <thead><tr><th>Cut flower</th><th>Stems / plant / season</th><th>Productive window</th><th>Grower note</th></tr></thead>
+    <tbody>
+      <tr><td>Yarrow</td><td>10–20</td><td>6–10 weeks</td><td class="note">Tough, drought-hardy, re-blooms if cut.</td></tr>
+      <tr><td>Hydrangea</td><td>5–15</td><td>4–8 weeks</td><td class="note">Per mature shrub; fresh or dried.</td></tr>
+      <tr><td>Peony</td><td>5–10</td><td>1–2 weeks</td><td class="note">Mature (3+ yr) plant; short, premium window.</td></tr>
+      <tr><td>Phlox (perennial)</td><td>5–10</td><td>4–6 weeks</td><td class="note">Fragrant; divide every few years.</td></tr>
+      <tr><td>Foxglove (biennial)</td><td>1–3</td><td>2–3 weeks</td><td class="note">Main spike + side shoots in year two.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Foliage</h3>
+  <div class="card" style="padding:8px 12px">
+  <table>
+    <thead><tr><th>Cut flower</th><th>Stems / plant / season</th><th>Productive window</th><th>Grower note</th></tr></thead>
+    <tbody>
+      <tr><td>Eucalyptus (foliage)</td><td>10–30+</td><td>season-long</td><td class="note">Sold by the branch; a mature plant is a foliage machine.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>How to turn yield into a planting count</h2>
+  <p class="sub">The arithmetic every farmer-florist runs (and what <code class="inl">reconcile()</code> automates).</p>
+  <pre>plants needed  =  stems you've promised  ÷  stems per plant per season
+
+// Example: you've sold 240 dahlia stems across weddings + CSA.
+// Dahlia yields ~12 stems/plant in your season (mid of 8–20).
+//   240 ÷ 12  =  20 plants  (then add a buffer for losses)
+//
+// Run the promised-vs-projected side for every variety at once with reconcile():</pre>
+  <p>The <a href="https://saschaheyer.github.io/flower-farm-math/#3-weekly-reconciliation"><code class="inl">reconcile()</code></a>
+    function takes your projected stems (plants × the yield figures above) and your promised stems (weddings + CSA +
+    market + wholesale) and returns, per variety, the <b>shortfall to buy in</b> and the <b>surplus to sell</b>. The
+    full <a href="https://getstemwise.com">Stemwise</a> app does this for a whole season on a calendar, so the
+    Sunday-night spreadsheet goes away.</p>
+
+  <h2>Frequently asked questions</h2>
+
+  <details>
+    <summary>How many stems does one dahlia plant produce in a season?</summary>
+    <p>Roughly <b>8–20+ stems per plant</b> over an 8–14 week window, depending on climate, variety, and how hard you
+      pinch and cut. Warm, long-season farms that cut deep reach the high end; short-season growers plan nearer 8–10.
+      Use ~12 as a planning baseline and keep your own records.</p>
+  </details>
+  <details>
+    <summary>Which cut flowers give the most stems per plant?</summary>
+    <p><b>Sweet peas</b> top the list at 30–50+ stems per plant if picked every 1–2 days, followed by
+      <b>scabiosa</b> and <b>gomphrena</b> (15–25), then <b>cosmos</b>, <b>strawflower</b>, and <b>calendula</b>
+      (12–20). Cut-and-come-again annuals are where a small bed produces the most sellable stems.</p>
+  </details>
+  <details>
+    <summary>How many plants do I need to grow for my orders?</summary>
+    <p>Divide the stems you've promised by the stems-per-plant figure for that variety, then add a buffer for losses:
+      <code class="inl">plants = promised stems ÷ yield per plant</code>. For example, 240 promised dahlia stems ÷ 12
+      per plant ≈ 20 plants. Doing this for every variety at once is exactly what the
+      <a href="https://saschaheyer.github.io/flower-farm-math/#3-weekly-reconciliation">reconcile()</a> function and
+      the <a href="https://getstemwise.com">Stemwise</a> app are for.</p>
+  </details>
+  <details>
+    <summary>Why do single-stem crops like tulips and sunflowers show "1" stem per plant?</summary>
+    <p>Tulips, gladiolus, stock, and single-stem sunflowers give one cut and are done. Growers get volume by
+      <b>succession planting</b> — sowing or planting a new batch every 7–14 days — so the planning unit is "stems per
+      planting," and total season yield is that times the number of successions.</p>
+  </details>
+
+  <p class="muted" style="margin-top:28px">Figures are grower-experience planning baselines compiled for
+    <a href="https://getstemwise.com">Stemwise</a>; the
+    <a href="https://getstemwise.com/blog/cut-flower-yield-per-plant.html">full yield guide</a> covers conditions,
+    succession, and record-keeping in depth.</p>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>flower-farm-math</b> — open-source planning math · MIT ·
+       <a href="https://github.com/SaschaHeyer/flower-farm-math">GitHub</a> ·
+       <a href="https://saschaheyer.github.io/flower-farm-math/">Live demo &amp; docs</a></p>
+    <p>The open-source engine behind <a href="https://getstemwise.com">Stemwise</a> — the bloom-availability &amp;
+       sales OS for small flower farms and farmer-florists. Free tools:
+       <a href="https://getstemwise.com/tools/wedding-flower-calculator.html">Wedding Flower Calculator</a> ·
+       <a href="https://getstemwise.com/tools/csa-pricing-calculator.html">CSA Pricing Calculator</a>.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How many stems does one dahlia plant produce in a season?","acceptedAnswer":{"@type":"Answer","text":"Roughly 8 to 20+ stems per plant over an 8–14 week window, depending on climate, variety, and how hard you pinch and cut. Warm, long-season farms that cut deep reach the high end; short-season growers plan nearer 8–10. Use about 12 as a planning baseline and keep your own records."}},
+    {"@type":"Question","name":"Which cut flowers give the most stems per plant?","acceptedAnswer":{"@type":"Answer","text":"Sweet peas top the list at 30–50+ stems per plant if picked every 1–2 days, followed by scabiosa and gomphrena at 15–25, then cosmos, strawflower, and calendula at 12–20. Cut-and-come-again annuals produce the most sellable stems from a small bed."}},
+    {"@type":"Question","name":"How many plants do I need to grow for my flower orders?","acceptedAnswer":{"@type":"Answer","text":"Divide the stems you've promised by the stems-per-plant figure for that variety, then add a buffer for losses: plants = promised stems ÷ yield per plant. For example, 240 promised dahlia stems ÷ 12 per plant is about 20 plants."}},
+    {"@type":"Question","name":"Why do tulips and single-stem sunflowers show one stem per plant?","acceptedAnswer":{"@type":"Answer","text":"Tulips, gladiolus, stock, and single-stem sunflowers give one cut and are done. Growers get volume by succession planting — a new batch every 7–14 days — so the planning unit is stems per planting, and total season yield is that times the number of successions."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Cut Flower Yield Per Plant (stems per plant, per season)",
+  "description": "A grower's reference table of stems-per-plant-per-season planning baselines for 30+ common cut flowers, used as the supply-side input to flower-farm bloom-to-sales reconciliation.",
+  "url": "https://saschaheyer.github.io/flower-farm-math/cut-flower-yield.html",
+  "license": "https://opensource.org/licenses/MIT",
+  "creator": {"@type":"Organization","name":"Stemwise","url":"https://getstemwise.com"},
+  "isBasedOn": "https://getstemwise.com/blog/cut-flower-yield-per-plant.html",
+  "keywords": ["cut flower yield","stems per plant","flower farming","dahlia yield","zinnia yield","CSA planning","farmer-florist"]
+}
+</script>
+</body>
+</html>
