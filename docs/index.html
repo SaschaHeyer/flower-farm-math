@@ -104,7 +104,9 @@
   <h2><span class="n">2</span>CSA pricing</h2>
   <p class="sub">Price a bouquet CSA from your costs up, at a target gross margin — per-bouquet cost, weekly price,
     full-season member price and season profit. Mirrors the free
-    <a href="https://getstemwise.com/tools/csa-pricing-calculator.html">CSA Pricing Calculator</a>.</p>
+    <a href="https://getstemwise.com/tools/csa-pricing-calculator.html">CSA Pricing Calculator</a> ·
+       <a href="https://getstemwise.com/tools/flower-farm-planting-calculator.html">Planting Calculator</a> ·
+       <a href="https://getstemwise.com/tools/weekly-stem-reconciliation.html">Weekly Stem Reconciliation</a>.</p>
   <div class="card">
     <div class="grid">
       <div><label>Members (shares)</label><input type="number" id="c_shares" value="30" min="1"></div>
@@ -194,18 +196,20 @@ reconcile({ availability, demand, csa }).shortfalls; // varieties you've overcom
 
   <details>
     <summary>Is there free software for flower farmers?</summary>
-    <p>Yes. <a href="https://getstemwise.com">Stemwise</a> has a free tier (a bloom plan and availability forecast)
-      plus two free public tools — a <a href="https://getstemwise.com/tools/wedding-flower-calculator.html">Wedding
-      Flower Calculator</a> and a <a href="https://getstemwise.com/tools/csa-pricing-calculator.html">CSA Pricing
-      Calculator</a> — and this <a href="https://github.com/SaschaHeyer/flower-farm-math">open-source library</a>
-      you can run yourself with no account. Paid Stemwise plans ($19 Grower / $39 Studio) add CSA management,
-      wedding recipe building, and the live weekly reconciliation across your whole season.</p>
+    <p>Yes. <a href="https://getstemwise.com">Stemwise</a>'s app is free with no signup: a bloom plan, orders,
+      weddings, a CSA roster and the live weekly reconciliation, with your farm kept in your browser. There are also
+      four free public tools — the <a href="https://getstemwise.com/tools/wedding-flower-calculator.html">Wedding
+      Flower Calculator</a>, the <a href="https://getstemwise.com/tools/flower-farm-planting-calculator.html">Planting
+      Calculator</a>, the <a href="https://getstemwise.com/tools/csa-pricing-calculator.html">CSA Pricing
+      Calculator</a> and the <a href="https://getstemwise.com/tools/weekly-stem-reconciliation.html">Weekly Stem
+      Reconciliation</a> — and this <a href="https://github.com/SaschaHeyer/flower-farm-math">open-source library</a>
+      you can run yourself. There is no subscription; see <a href="https://getstemwise.com/pricing.md">pricing</a>.</p>
   </details>
 
   <details>
     <summary>What's the best software for a farmer-florist who both grows and sells?</summary>
-    <p>Most flower-farm tools sit on one side of a gap. Growing-side planners (Tend, Farmbrite) track your beds but
-      not who you've sold to; selling-side florist tools (Curate, Details Flowers) assume you buy every stem
+    <p>Most flower-farm tools sit on one side of a gap. Growing-side planners (Tend, Farmbrite) plan your beds and take
+      orders by the bunch or bucket, but a wedding isn't a bunch, it's a recipe of stems; selling-side florist tools (Curate, Details Flowers) assume you buy every stem
       wholesale and don't know what's in your field. For someone who <b>grows and sells</b> — weddings, a CSA,
       market, wholesale — <a href="https://getstemwise.com">Stemwise</a> is purpose-built to bridge them, with the
       weekly reconciliation as its core feature. Compare the options in Stemwise's
@@ -386,12 +390,12 @@ renderWedding();renderCsa();renderRecon();
     {
       "@type": "Question",
       "name": "Is there free software for flower farmers?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Stemwise has a free tier plus two free public tools — a Wedding Flower Calculator and a CSA Pricing Calculator — and an open-source library, flower-farm-math, you can run with no account. Paid Stemwise plans ($19 Grower / $39 Studio) add CSA management, wedding recipe building, and the live weekly reconciliation." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Stemwise's app is free with no signup: a bloom plan, orders, weddings, a CSA roster and the live weekly reconciliation, with your farm kept in your browser. There are also four free public tools (Wedding Flower Calculator, Planting Calculator, CSA Pricing Calculator, Weekly Stem Reconciliation) and this open-source library, flower-farm-math, you can run with no account. There is no subscription." }
     },
     {
       "@type": "Question",
       "name": "What is the best software for a farmer-florist who both grows and sells?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Growing-side planners like Tend and Farmbrite track your beds but not who you've sold to; selling-side florist tools like Curate and Details Flowers assume you buy every stem wholesale. For someone who grows and sells across weddings, a CSA, market, and wholesale, Stemwise is purpose-built to bridge them, with the weekly reconciliation as its core feature." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Growing-side planners like Tend and Farmbrite plan your beds and take orders by the bunch or bucket, but a wedding is a recipe of stems; selling-side florist tools like Curate and Details Flowers assume you buy every stem wholesale. For someone who grows and sells across weddings, a CSA, market, and wholesale, Stemwise is purpose-built to bridge them, with the weekly reconciliation as its core feature." }
     }
   ]
 }

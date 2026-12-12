@@ -32,7 +32,7 @@ npx flower-farm-math wedding examples/wedding.json
 ## Why this exists
 
 Every flower-farm tool sits on one side of a gap. **Growing-side** tools (crop
-planners) know your beds but not who you've sold to. **Selling-side** tools
+planners) know your beds and take orders by the bunch, but a wedding is a recipe of stems. **Selling-side** tools
 (florist proposal software) assume you *buy* every stem wholesale and have no
 idea what's blooming in your field. Nobody bridges the two — so the farmer-florist
 does it by hand every Sunday night across three spreadsheets:
@@ -148,6 +148,8 @@ all of it** — so the buy-in list and the market surplus write themselves.
 - 🌐 **App & free tools:** https://getstemwise.com
 - 🧮 **Wedding Flower Calculator** (free): https://getstemwise.com/tools/wedding-flower-calculator.html
 - 🌸 **CSA Pricing Calculator** (free): https://getstemwise.com/tools/csa-pricing-calculator.html
+- 🌱 **Planting Calculator** (free — stem goal → plants, bed space, seed order): https://getstemwise.com/tools/flower-farm-planting-calculator.html
+- ⚖️ **Weekly Stem Reconciliation** (free — `reconcile()` in the browser): https://getstemwise.com/tools/weekly-stem-reconciliation.html
 - ▶️ **Live demo** (no signup): https://getstemwise.com/app.html
 
 ## Tests
